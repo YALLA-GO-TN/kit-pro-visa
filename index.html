@@ -272,7 +272,7 @@ body:has(dialog[open]){overflow:hidden}
   <section class="hero">
     <h1>Votre client vous demande un visa. Sa liste de documents est prête en 30 secondes.</h1>
     <p>Choisissez la destination et le profil du client : la liste se construit à votre nom. Imprimez-la, envoyez-la par WhatsApp, puis confiez-nous le dossier si vous le souhaitez.</p>
-    <p class="hero-ed"><span class="ed-pill">Édition n°2</span>22 destinations, dont 16 nouvelles. Chaque liste a été vérifiée sur les sources officielles des pays concernés le 11 décembre 2026.</p>
+    <p class="hero-ed"><span class="ed-pill">Édition n°2</span>20 destinations, dont 15 nouvelles. Listes vérifiées par l’équipe YALLA GO le 11 décembre 2026.</p>
   </section>
 
   <section class="tool">
@@ -357,7 +357,7 @@ body:has(dialog[open]){overflow:hidden}
   <section class="edition">
     <div>
       <h3>Le kit s’enrichit tous les 15 jours</h3>
-      <p>Chaque édition ajoute des destinations et revérifie les listes existantes sur les sources officielles. Dites-nous lesquelles vos clients vous demandent le plus : elles entreront en priorité dans la prochaine édition.</p>
+      <p>Chaque édition ajoute des destinations, et l’équipe YALLA GO revérifie les listes existantes. Dites-nous lesquelles vos clients vous demandent le plus : elles entreront en priorité dans la prochaine édition.</p>
     </div>
     <a class="btn btn-line" id="waSuggest" target="_blank" rel="noopener">Proposer une destination</a>
   </section>
@@ -367,7 +367,7 @@ body:has(dialog[open]){overflow:hidden}
       <div><b>YALLA GO</b>, agence de voyages. 05 Avenue 20 Mars, Immeuble Panorama, 1er étage, Bureau A4, 1029 Beb Saadoun, Bardo</div>
       <div>Tél. 70 287 989, WhatsApp 98 112 123, sales@yalla-go.com</div>
     </div>
-    <p>Listes indicatives et non exhaustives, vérifiées sur les sources officielles des pays concernés le 11 décembre 2026. Les autorités compétentes peuvent demander des documents complémentaires et décident seules de la délivrance du visa.</p>
+    <p>Listes indicatives et non exhaustives, vérifiées par l’équipe YALLA GO le 11 décembre 2026. Les autorités compétentes peuvent demander des documents complémentaires et décident seules de la délivrance du visa.</p>
     <div class="legal-links noprint">
       <button class="linkbtn" type="button" data-modal="conditions">Conditions de collaboration</button>
       <button class="linkbtn" type="button" data-modal="confidentialite">Politique de confidentialité</button>
@@ -381,7 +381,7 @@ body:has(dialog[open]){overflow:hidden}
 var WA = "21698112123";
 
 /* ====================== LISTES DE DOCUMENTS, ÉDITION N°2 ======================
-   Chaque entrée : [libellé, précision]. Listes vérifiées sur les sources officielles le 11 décembre 2026. */
+   Chaque entrée : [libellé, précision]. Listes vérifiées par l’équipe YALLA GO le 11 décembre 2026. */
 var VERIF = "11 décembre 2026";
 
 var SCHENGEN_GROUPS = [
@@ -411,55 +411,15 @@ var SCHENGEN_NOTES = [
   "Les documents rédigés en arabe doivent être accompagnés d’une traduction, en général en français : vérifier la langue acceptée par le consulat concerné.",
   "Dépôt possible au plus tôt 6 mois et au plus tard 15 jours avant le départ. Délai légal de décision : 15 jours calendaires, pouvant être porté à 45 jours."
 ];
-var SCHENGEN_SRC = [
-  ["Code des visas, règlement (CE) n° 810/2009 (eur-lex.europa.eu)","https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32009R0810"],
-  ["Liste harmonisée des justificatifs pour la Tunisie, décision C(2019) 3271, publiée par l’ambassade de Hongrie à Tunis (tunis.mfa.gov.hu)","https://tunis.mfa.gov.hu"],
-  ["Ministère espagnol des Affaires étrangères, visas Schengen (exteriores.gob.es)","https://www.exteriores.gob.es/Embajadas/abudhabi/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"]
-];
 
 var DEST = {
  schengen:{name:"Schengen", cat:"rdv", kind:"Visa Schengen", upd:true, title:"Visa Schengen", sub:"Court séjour : liste commune à tous les pays Schengen",
   intro:["Liste établie à partir de la liste harmonisée des justificatifs applicable en Tunisie et du code des visas. Le consulat du pays de destination principale peut demander des pièces complémentaires."],
-  groups:SCHENGEN_GROUPS, profiles:SCHENGEN_PROFILES, notes:SCHENGEN_NOTES, src:SCHENGEN_SRC},
+  groups:SCHENGEN_GROUPS, profiles:SCHENGEN_PROFILES, notes:SCHENGEN_NOTES},
 
  espagne:{name:"Espagne", cat:"rdv", kind:"Visa Schengen", isNew:true, title:"Visa Schengen Espagne", sub:"Court séjour : liste commune Schengen et prise de rendez-vous BLS",
   intro:["Les demandes pour l’Espagne se déposent au centre BLS. Pour la prise de rendez-vous, le client se présente à notre agence : BLS exige une identification faciale du demandeur au moment de la réservation.","Le dossier suit la liste commune à tous les pays Schengen, ci-dessous."],
-  groups:SCHENGEN_GROUPS, profiles:SCHENGEN_PROFILES, notes:SCHENGEN_NOTES, src:SCHENGEN_SRC},
-
- canada:{name:"Canada", cat:"rdv", kind:"Visa visiteur", upd:true, title:"Visa visiteur Canada", sub:"Visa de résident temporaire : tourisme et visite familiale",
-  intro:["La demande se dépose exclusivement en ligne, via le compte IRCC du demandeur. Tous les documents sont transmis en copies numériques.","Le portail IRCC génère une liste de contrôle personnalisée : c’est elle qui fait foi.","Après le dépôt, la biométrie se fait au centre VFS Global de Tunis, sur rendez-vous."],
-  groups:[
-   {t:"Documents obligatoires",items:[["Formulaire IMM 5257","rempli en ligne sur le portail IRCC"],["Formulaire « Renseignements sur la famille »","selon la liste générée par le portail"],["Passeport en cours de validité","copie couleur de la page d’identité et des pages portant visas ou tampons ; la validité du visa ne peut pas dépasser celle du passeport"],["Photo d’identité numérique","normes IRCC"]]},
-   {t:"Justificatifs financiers",items:[["Relevés bancaires personnels des derniers mois","banque, titulaire, soldes et mouvements"],["Preuves de revenus réguliers","fiches de paie, pension, déclarations fiscales"],["Autres actifs, si disponibles","titre de propriété, placements, épargne"],["Si un tiers prend en charge le voyage","lettre de prise en charge signée, pièce d’identité, relevés et revenus du garant, preuve du lien"]]},
-   {t:"Documents recommandés",items:[["Lettre explicative en français ou en anglais","objet, dates, programme, financement, attaches en Tunisie, engagement de retour"],["Itinéraire","réservation de vol aller-retour et d’hôtel, ou attestation d’hébergement"],["Historique de voyage","visas et tampons des 10 dernières années, anciens passeports"],["Preuves d’attaches en Tunisie","acte de mariage, extraits de naissance des enfants, titre de propriété, bail"],["Assurance voyage médicale","vivement conseillée, en particulier après 60 ans"]]}],
-  profiles:{
-   salarie:{t:"Salarié",items:[["Attestation de travail récente","papier à en-tête : embauche, poste, salaire, signature et cachet"],["Autorisation ou titre de congé","avec dates de début et de fin"],["Fiches de paie des 3 derniers mois",""],["Attestation d’affiliation CNSS ou CNRPS",""]]},
-   gerant:{t:"Gérant, chef d’entreprise ou commerçant",items:[["Extrait récent du Registre national des entreprises (RNE)",""],["Statuts de la société et carte d’identification fiscale",""],["Déclarations fiscales récentes et derniers états financiers",""],["Relevés bancaires de la société des 6 derniers mois","en complément des relevés personnels"]]},
-   liberal:{t:"Profession libérale",items:[["Attestation d’inscription à l’ordre",""],["Patente ou carte d’identification fiscale",""],["Déclarations fiscales récentes",""],["Relevés bancaires professionnels des 6 derniers mois",""]]},
-   retraite:{t:"Retraité",items:[["Attestation ou relevés de pension","CNRPS, CNSS ou caisse étrangère"],["Relevés bancaires et preuves de patrimoine",""],["Assurance voyage médicale","fortement recommandée"]]},
-   etudiant:{t:"Étudiant",items:[["Attestation d’inscription pour l’année en cours",""],["Dernier relevé de notes",""],["Autorisation d’absence de l’établissement","si le séjour tombe pendant les cours"],["Prise en charge parentale","lettre signée, attestation de travail et relevés du parent"]]},
-   foyer:{t:"Sans emploi ou personne au foyer",items:[["Lettre de prise en charge","signée par le conjoint ou le parent"],["Justificatifs du garant","pièce d’identité, attestation de travail, fiches de paie, relevés"],["Preuve du lien","acte de mariage ou extrait de naissance"]]},
-   mineur:{t:"Mineur",items:[["Une demande complète par enfant",""],["Extrait de naissance mentionnant les deux parents",""],["Pièces d’identité des deux parents",""],["Autorisation parentale signée","légalisation conseillée, avec les coordonnées du responsable au Canada"],["Jugement de garde ou de tutelle","le cas échéant"],["Certificat de scolarité",""]]},
-   invite:{t:"Invité par un proche au Canada",items:[["Lettre d’invitation","identité, lien, objet et durée, hébergement, prise en charge, coordonnées de l’hôte"],["Preuve du statut de l’hôte","passeport canadien ou carte de résident permanent"],["Preuve du lien de parenté ou d’amitié",""],["Justificatifs de revenus et de logement de l’hôte","recommandés"]]}
-  },
-  notes:["Tout document qui n’est pas en français ou en anglais doit être accompagné d’une traduction certifiée.","Privilégier une réservation de vol : ne pas acheter de billet non remboursable avant l’obtention du visa."],
-  src:[["IRCC, liste de contrôle des documents IMM 5484 (canada.ca)","https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5484.html"],["IRCC, étapes finales de la demande de visa en ligne (ircc.canada.ca)","https://ircc.canada.ca/visit-visiter/en/final-steps-visa-online"]]},
-
- uk:{name:"Royaume-Uni", cat:"rdv", kind:"Visa visiteur", isNew:true, title:"Visa visiteur Royaume-Uni", sub:"Standard Visitor : tourisme, visite familiale, affaires",
-  intro:["La demande se fait en ligne sur GOV.UK, puis le client se présente au centre TLScontact de Tunis pour la biométrie.","Le client doit démontrer qu’il est un visiteur de bonne foi : activité autorisée, départ à la fin du séjour, capacité à financer son séjour et son voyage retour."],
-  groups:[
-   {t:"Document obligatoire",items:[["Passeport en cours de validité","valable pendant tout le séjour ; anciens passeports avec visas, si disponibles"]]},
-   {t:"Justificatifs recommandés par le guide officiel",items:[["Relevés bancaires récents","montrant l’origine des fonds ; les documents de plus d’un an ont peu de valeur"],["Preuves de revenus","bulletins de paie, attestations de revenus"],["Historique de voyage","anciens visas et tampons"],["Lettre explicative","conseillée : objet et dates du voyage, financement, attaches en Tunisie"]]}],
-  profiles:{
-   salarie:{t:"Salarié",items:[["Lettre de l’employeur sur papier à en-tête","poste, salaire et ancienneté"],["Bulletins de paie récents",""],["Autorisation de congé",""]]},
-   gerant:{t:"Chef d’entreprise ou indépendant",items:[["Documents d’immatriculation de l’entreprise","extrait RNE"],["Factures récentes","prouvant une activité en cours"],["Relevés bancaires de l’entreprise",""]]},
-   etudiant:{t:"Étudiant",items:[["Lettre de l’établissement sur papier à en-tête","confirmant l’inscription et l’autorisation d’absence"]]},
-   retraite:{t:"Retraité",items:[["Justificatif de pension","CNSS ou CNRPS"],["Relevés bancaires récents",""]]},
-   mineur:{t:"Mineur",items:[["Acte de naissance","prouvant le lien avec au moins un parent ou tuteur"],["Copie de la page d’identité du passeport d’un parent ou tuteur","s’il ne dépose pas sa demande en même temps"],["Lettre de consentement signée","si l’enfant voyage sans ses parents : coordonnées et détails du voyage"]]},
-   invite:{t:"Pris en charge par un proche",items:[["Preuve de la prise en charge","si un tiers paie le voyage, le séjour ou l’hébergement"],["Preuve du lien avec le garant",""],["Preuve du séjour régulier du garant au Royaume-Uni",""]]}
-  },
-  notes:["Selon le guide officiel, les réservations d’hôtel et de vol ne sont pas utiles au dossier, sauf en transit : n’achetez pas de billet avant la décision.","Tout document qui n’est pas en anglais (ou en gallois) doit être accompagné d’une traduction complète : confirmation d’exactitude, date, nom complet, signature et coordonnées du traducteur.","Numériser les documents originaux plutôt que des photocopies."],
-  src:[["Home Office, guide des justificatifs pour une visite au Royaume-Uni, mis à jour le 8 octobre 2026 (gov.uk)","https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk"]]},
+  groups:SCHENGEN_GROUPS, profiles:SCHENGEN_PROFILES, notes:SCHENGEN_NOTES},
 
  usa:{name:"États-Unis", cat:"rdv", kind:"Visa B1/B2", isNew:true, title:"Visa visiteur États-Unis (B1/B2)", sub:"Tourisme et affaires : DS-160 et entretien à l’ambassade",
   intro:["Le client remplit le formulaire DS-160 en ligne, règle les frais de demande, réserve son rendez-vous, puis se présente en personne à l’entretien à l’ambassade des États-Unis à Tunis.","Depuis le 2 avril 2026, la Tunisie fait partie du programme de caution des visas B1/B2 : si l’agent consulaire l’exige, une caution remboursable de 5 000, 10 000 ou 15 000 USD est versée avant la délivrance du visa."],
@@ -473,8 +433,7 @@ var DEST = {
    retraite:{t:"Retraité",items:[["Justificatif de pension","CNSS ou CNRPS"]]},
    mineur:{t:"Mineur",items:[["Extrait de naissance","mentionnant les deux parents"],["Justificatifs des parents","situation professionnelle et financière"]]}
   },
-  notes:["Apporter les originaux à l’entretien : c’est l’agent consulaire qui décide des pièces qu’il consulte.","Ne pas acheter de billet non remboursable avant la délivrance du visa.","Une redevance supplémentaire de 250 USD (visa integrity fee) est prévue par une loi américaine de 2025 : vérifier si elle est perçue au moment de la demande."],
-  src:[["Département d’État, pays soumis à la caution des visas (travel.state.gov)","https://travel.state.gov/content/travel/en/News/visas-news/countries-subject-to-visa-bonds.html"],["Ambassade des États-Unis à Tunis (tn.usembassy.gov)","https://tn.usembassy.gov/"]]},
+  notes:["Apporter les originaux à l’entretien : c’est l’agent consulaire qui décide des pièces qu’il consulte.","Ne pas acheter de billet non remboursable avant la délivrance du visa.","Une redevance supplémentaire de 250 USD (visa integrity fee) est prévue par une loi américaine de 2025 : vérifier si elle est perçue au moment de la demande."]},
 
  australie:{name:"Australie", cat:"rdv", kind:"Visa visiteur", isNew:true, title:"Visa visiteur Australie (sous-classe 600)", sub:"Volet tourisme, demande depuis la Tunisie",
   intro:["La demande se dépose en ligne via ImmiAccount. Après le dépôt, le ministère australien peut demander la biométrie dans un centre VFS Global ou un examen médical.","Tous les documents sont transmis en copies numériques."],
@@ -489,8 +448,7 @@ var DEST = {
    mineur:{t:"Mineur",items:[["Extrait de naissance","traduit en anglais"],["Formulaire 1229","consentement du ou des parents qui ne voyagent pas avec l’enfant"],["Formulaire 1257","déclaration d’engagement de l’adulte qui accueille l’enfant en Australie, s’il voyage sans parent ni tuteur"],["Copies des pièces d’identité des parents",""]]},
    invite:{t:"Invité par un proche en Australie",items:[["Lettre d’invitation de l’hôte",""],["Preuve du statut de l’hôte","passeport australien ou titre de séjour"]]}
   },
-  notes:["Tout document qui n’est pas en anglais doit être accompagné d’une traduction en anglais.","Ne pas acheter de billet avant la décision."],
-  src:[["Ministère australien de l’Intérieur, visa visiteur sous-classe 600 (immi.homeaffairs.gov.au)","https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"]]},
+  notes:["Tout document qui n’est pas en anglais doit être accompagné d’une traduction en anglais.","Ne pas acheter de billet avant la décision."]},
 
  irlande:{name:"Irlande", cat:"rdv", kind:"Visa court séjour", isNew:true, title:"Visa court séjour Irlande (type C)", sub:"Tourisme et visite : demande en ligne AVATS",
   intro:["La demande est créée en ligne sur AVATS, puis le dossier est transmis pour instruction. Les demandes déposées depuis la Tunisie sont instruites par le bureau des visas de l’ambassade d’Irlande à Abou Dhabi.","Les ressortissants tunisiens sont exemptés des frais de visa. Déposer la demande au moins 8 à 12 semaines avant le départ."],
@@ -514,16 +472,14 @@ var DEST = {
    mineur:{t:"Mineur",items:[["Extrait de naissance",""],["Lettre de consentement des deux parents","avec copies de leurs passeports ou pièces d’identité"],["Coordonnées de l’adulte responsable en Irlande","si l’enfant voyage sans ses parents"]]},
    visite:{t:"Visite familiale ou privée",items:[["Lettre d’invitation de l’hôte","identité, lien, adresse et durée de l’accueil"],["Preuve du statut de l’hôte en Irlande","passeport ou titre de séjour"]]}
   },
-  notes:["Les documents doivent être des originaux. Ceux qui ne sont ni en anglais ni en irlandais doivent être accompagnés d’une traduction certifiée.","Les lettres officielles doivent être sur papier à en-tête, avec adresse, téléphone fixe, site internet, nom et fonction du signataire et signature manuscrite."],
-  src:[["Irish Immigration Service, documents requis pour un visa court séjour C (irishimmigration.ie)","https://www.irishimmigration.ie/wp-content/uploads/2021/03/Required-documents-Short-Stay-C-Visa.-faq.pdf"],["Ministère irlandais des Affaires étrangères, liste de contrôle Visit 2025 (ireland.ie)","https://assets.ireland.ie/documents/Visit_Checklist_2025.pdf"]]},
+  notes:["Les documents doivent être des originaux. Ceux qui ne sont ni en anglais ni en irlandais doivent être accompagnés d’une traduction certifiée.","Les lettres officielles doivent être sur papier à en-tête, avec adresse, téléphone fixe, site internet, nom et fonction du signataire et signature manuscrite."]},
 
  chine:{name:"Chine, Foire de Canton", cat:"rdv", kind:"Visa d’affaires (M)", isNew:true, title:"Visa Chine, Foire de Canton", sub:"Visa d’affaires (M) pour les acheteurs",
   intro:["L’ambassade de Chine à Tunis utilise le système officiel de demande en ligne : formulaire et pièces déposés en ligne, puis dépôt du passeport et biométrie à l’ambassade. Le visa est en général remis le 4e jour ouvrable après le dépôt.","La lettre d’invitation s’obtient sur le système des acheteurs de la Foire de Canton, lors de l’enregistrement du badge."],
   groups:[
    {t:"Documents requis",items:[["Passeport original","valable au moins 6 mois, avec des pages vierges ; copie de la page d’identité"],["Formulaire de demande en ligne","rempli, avec photo numérique"],["Photo d’identité","récente, fond blanc"],["Lettre d’invitation de la Foire de Canton","au nom du demandeur, avec sa nationalité et le nom de sa société"],["Copies des anciens visas chinois","le cas échéant"]]},
    {t:"Recommandés",items:[["Badge d’acheteur ou confirmation d’enregistrement à la Foire",""],["Réservations de vol et d’hôtel",""]]}],
-  notes:["Déposer la demande au moins un mois avant la session de la Foire."],
-  src:[["Système de demande de visa en ligne du ministère chinois des Affaires étrangères (consular.mfa.gov.cn)","https://consular.mfa.gov.cn/VISA/"],["Foire de Canton, service aux acheteurs (cantonfair.org.cn)","https://www.cantonfair.org.cn"]]},
+  notes:["Déposer la demande au moins un mois avant la session de la Foire."]},
 
  thailande:{name:"Thaïlande", cat:"evisa", kind:"E-Visa", upd:true, title:"E-Visa Thaïlande", sub:"Visa touristique, demande en ligne",
   intro:["Les résidents de Tunisie déposent leur demande sur le portail officiel thaievisa.go.th, rattachée à l’ambassade royale de Thaïlande à Rabat. Aucun dépôt de passeport n’est nécessaire."],
@@ -539,8 +495,7 @@ var DEST = {
    retraite:{t:"Retraité",items:[["Attestation de pension récente","CNSS ou CNRPS"],["Relevé bancaire personnel des 3 derniers mois",""]]},
    mineur:{t:"Mineur",items:[["Extrait d’acte de naissance","traduit en anglais"],["Autorisation parentale signée par les deux parents et légalisée",""],["Passeports ou cartes d’identité des deux parents","copies"]]}
   },
-  notes:["Prévoir une traduction en anglais des documents rédigés en arabe : CIN, actes de naissance ou de mariage.","Fichiers PDF, JPG ou PNG, en général moins de 3 Mo chacun.","Scans couleur nets, sans ombre, reflet ni doigts visibles."],
-  src:[["Portail officiel de l’e-Visa thaïlandais (thaievisa.go.th)","https://www.thaievisa.go.th/"],["Ambassade royale de Thaïlande à Rabat, conditions de visa (rabat.thaiembassy.org)","https://rabat.thaiembassy.org/fr/publicservice/visa-requirements"]]},
+  notes:["Prévoir une traduction en anglais des documents rédigés en arabe : CIN, actes de naissance ou de mariage.","Fichiers PDF, JPG ou PNG, en général moins de 3 Mo chacun.","Scans couleur nets, sans ombre, reflet ni doigts visibles."]},
 
  albanie:{name:"Albanie", cat:"evisa", kind:"E-Visa", upd:true, title:"E-Visa Albanie", sub:"Visa court séjour (type C), demande en ligne",
   intro:["La demande se fait sur le portail officiel e-visa.al. Délai de traitement indiqué par le ministère albanais : 15 jours, pouvant aller jusqu’à 30 jours."],
@@ -553,22 +508,19 @@ var DEST = {
    mineur:{t:"Mineur",items:[["Consentement des parents","signé par les parents ou le tuteur légal"]]},
    visite:{t:"Invité en Albanie",items:[["Lettre d’invitation","et copie de la pièce d’identité ou du passeport de l’hôte"]]}
   },
-  notes:["Selon le profil ou le motif du voyage, les autorités peuvent demander une lettre d’invitation, un justificatif de lien de parenté ou une lettre explicative."],
-  src:[["Ministère albanais de l’Europe et des Affaires étrangères, visas (punetejashtme.gov.al)","https://punetejashtme.gov.al"],["Portail officiel de l’e-Visa albanais (e-visa.al)","https://e-visa.al"]]},
+  notes:["Selon le profil ou le motif du voyage, les autorités peuvent demander une lettre d’invitation, un justificatif de lien de parenté ou une lettre explicative."]},
 
  angola:{name:"Angola", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa Angola", sub:"Visa tourisme et affaires, demande en ligne",
   intro:["Depuis août 2026, les demandes se font sur la nouvelle plateforme officielle du Service des migrations et des étrangers (SME), avec création d’un compte personnel.","Délai de traitement estimé : 3 à 7 jours ouvrables."],
   groups:[{t:"Documents requis",items:[["Passeport","en cours de validité (6 mois minimum recommandés) ; copie de la page d’identité"],["Photo d’identité","récente, fond blanc"],["Certificat international de vaccination contre la fièvre jaune",""],["Billet d’avion aller-retour",""],["Justificatif d’hébergement","réservation d’hôtel ou lettre d’invitation"],["Justificatif de moyens financiers suffisants","relevé bancaire récent"]]}],
-  notes:["Le certificat de vaccination contre la fièvre jaune est aussi contrôlé à l’arrivée."],
-  src:[["Service des migrations et des étrangers (SME), plateforme e-Visa (evisa.ao)","https://evisa.ao"],["EY, alerte mobilité internationale, septembre 2026 (ey.com)","https://taxnews.ey.com/news/2026-1945-angola-launches-new-online-business-tourist-visa-application-portal"]]},
+  notes:["Le certificat de vaccination contre la fièvre jaune est aussi contrôlé à l’arrivée."]},
 
  armenie:{name:"Arménie", cat:"evisa", kind:"Visa avec invitation", isNew:true, title:"Visa Arménie", sub:"Visa de visiteur : invitation obligatoire pour les ressortissants tunisiens",
   cond:["La Tunisie figure sur la liste officielle des pays dont les ressortissants ne peuvent obtenir un visa de visiteur pour l’Arménie qu’avec une invitation.","Exemption temporaire, du 1er juillet 2026 au 1er juillet 2027 : les Tunisiens titulaires d’un titre de séjour valable au moins 6 mois, délivré par les États-Unis, un État de l’UE ou de l’espace Schengen, les Émirats arabes unis, Bahreïn, le Qatar, l’Arabie saoudite, le Koweït ou Oman, entrent sans visa jusqu’à 180 jours par an."],
   groups:[
    {t:"Documents requis",items:[["Passeport","copie de la page d’identité ; valable plus longtemps que le visa demandé"],["Photo d’identité couleur","récente"],["Invitation","émise par une personne ou une société établie en Arménie, selon la procédure arménienne"]]},
    {t:"Documents recommandés",items:[["Billet d’avion aller-retour",""],["Réservation d’hôtel",""],["Relevé bancaire","ou preuve de moyens financiers"],["Assurance maladie de voyage",""],["Pages du passeport montrant d’anciens visas ou titres de séjour",""]]}],
-  notes:["Pour un titulaire d’un titre de séjour éligible à l’exemption : joindre la copie du titre, valable au moins 6 mois à la date d’entrée."],
-  src:[["Ministère arménien des Affaires étrangères, liste des pays soumis à invitation (mfa.am)","https://www.mfa.am/filemanager/Statics/Invitation%20Only-Eng_fr.pdf"],["Ministère arménien des Affaires étrangères, exemption temporaire de visa au 30 juin 2026 (mfa.am)","https://www.mfa.am/filemanager/consular/visa/2025/2026-06-30-LIST-OF-COUNTRIES-TEMPORARY-VISA-EXEMPTION.pdf"],["Portail officiel de l’e-Visa arménien (evisa.mfa.am)","https://evisa.mfa.am"]]},
+  notes:["Pour un titulaire d’un titre de séjour éligible à l’exemption : joindre la copie du titre, valable au moins 6 mois à la date d’entrée."]},
 
  moldavie:{name:"Moldavie", cat:"evisa", kind:"E-Visa", upd:true, title:"E-Visa Moldavie", sub:"Délai global estimé : 17 à 27 jours calendaires",
   intro:["Demande en ligne sur evisa.gov.md, frais officiels de 40 €. Délai officiel de traitement : jusqu’à 10 jours calendaires, pouvant être porté à 20 jours. Le délai global inclut l’obtention de l’invitation : déposer le dossier au moins un mois avant le départ."],
@@ -583,69 +535,55 @@ var DEST = {
    mineur:{t:"Mineur",items:[["Acte de naissance",""],["Copie du passeport du représentant légal",""]]},
    visite:{t:"Visite familiale ou privée",items:[["Invitation libre de la personne qui accueille","confirmant l’objet du voyage, sauf invitation IGM"],["Copie de la pièce d’identité ou du titre de séjour de l’hôte",""]]}
   },
-  notes:["L’invitation doit être obtenue avant le dépôt de la demande. Une réservation d’hôtel ou un billet d’avion ne la remplace pas.","À la frontière : présenter l’e-Visa imprimé, le passeport, une copie de l’invitation et l’assurance médicale."],
-  src:[["Ministère moldave des Affaires étrangères, types de visas et justificatifs (mfa.gov.md)","https://www.mfa.gov.md/en/node/346"],["Portail officiel de l’e-Visa moldave, 10 points à connaître (evisa.gov.md)","https://www.evisa.gov.md/Info/ThingsYouShouldKnow?c=en-US"]]},
+  notes:["L’invitation doit être obtenue avant le dépôt de la demande. Une réservation d’hôtel ou un billet d’avion ne la remplace pas.","À la frontière : présenter l’e-Visa imprimé, le passeport, une copie de l’invitation et l’assurance médicale."]},
 
  japon:{name:"Japon", cat:"evisa", kind:"Sans visa", upd:true, title:"Voyage au Japon", sub:"Exemption de visa et Visit Japan Web",
   intro:["Les ressortissants tunisiens sont exemptés de visa pour un court séjour au Japon, jusqu’à 90 jours et sans activité rémunérée.","La formalité à préparer est l’enregistrement Visit Japan Web, service officiel et gratuit du gouvernement japonais, qui génère les QR codes d’immigration et de douane."],
   groups:[
    {t:"Pour le passage à la frontière",items:[["Passeport tunisien original","valable pendant tout le séjour"],["Billet d’avion de retour",""],["Justificatif d’hébergement","réservation d’hôtel"],["Preuve de moyens financiers",""]]},
    {t:"Pour l’enregistrement Visit Japan Web",items:[["Adresse e-mail","pour créer le compte"],["Passeport","numéro et données ; la page d’identité peut être scannée"],["Détails du vol d’arrivée","compagnie, numéro de vol et date"],["Adresse et téléphone du premier hébergement au Japon",""]]}],
-  notes:["Les QR codes s’affichent sur le téléphone du voyageur : faire une capture d’écran avant le départ."],
-  src:[["Ministère japonais des Affaires étrangères, exemptions de visa (mofa.go.jp)","https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"],["Visit Japan Web, Agence numérique du Japon (vjw-lp.digital.go.jp)","https://vjw-lp.digital.go.jp/en/"]]},
+  notes:["Les QR codes s’affichent sur le téléphone du voyageur : faire une capture d’écran avant le départ."]},
 
  qatar:{name:"Qatar", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa Qatar (Hayya A1)", sub:"Visa touristique, plateforme Hayya",
   intro:["La demande se fait sur la plateforme officielle Hayya, visa A1 pour les visiteurs internationaux. Une réservation d’hôtel est demandée pendant la demande ; les frais de visa se règlent après l’approbation."],
-  groups:[{t:"Documents requis",items:[["Passeport","copie nette ; valable au moins 3 mois à compter de la date d’arrivée"],["Photo d’identité numérique","récente, fond blanc"],["Réservation d’hôtel confirmée","pour tout le séjour"],["Billet d’avion aller-retour",""],["Assurance santé visiteur","obligatoire au Qatar, auprès d’un assureur agréé"]]}],
-  src:[["Visit Qatar, conditions de visa (visitqatar.com)","https://visitqatar.com/plan/visas-requirements"],["Plateforme officielle Hayya (hayya.qa)","https://www.hayya.qa"]]},
+  groups:[{t:"Documents requis",items:[["Passeport","copie nette ; valable au moins 3 mois à compter de la date d’arrivée"],["Photo d’identité numérique","récente, fond blanc"],["Réservation d’hôtel confirmée","pour tout le séjour"],["Billet d’avion aller-retour",""],["Assurance santé visiteur","obligatoire au Qatar, auprès d’un assureur agréé"]]}]},
 
  eau:{name:"Émirats arabes unis", cat:"evisa", kind:"E-Visa", isNew:true, title:"Visa touristique Émirats arabes unis", sub:"Visa de 30 jours, entrée simple",
   intro:["Le visa touristique est émis par l’intermédiaire d’une compagnie aérienne émiratie, d’un hôtel ou d’une agence agréée aux Émirats."],
-  groups:[
-   {t:"Documents de base",items:[["Passeport","valable au moins 6 mois après la date de retour ; copie couleur de la première page"],["Photo d’identité","récente, fond blanc"],["Réservation d’hôtel",""],["Billet d’avion aller-retour",""]]},
-   {t:"Justificatifs complémentaires, selon la fiche officielle tunisienne",items:[["Attestation de travail","en anglais ou en arabe"],["3 dernières fiches de paie",""],["Relevé bancaire des 3 derniers mois",""],["Extrait CNSS",""]]}],
-  notes:["La fiche officielle tunisienne (idaraty.tn, mise à jour le 2 janvier 2026) mentionne aussi une autorisation parentale pour les demandeurs de moins de 30 ans."],
-  src:[["Portail officiel du gouvernement des Émirats, visa touristique (u.ae)","https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa"],["Idaraty, fiche « Voyage Émirats arabes unis, touristique » (idaraty.tn)","https://idaraty.tn/public/index.php/fr/procedures/voyage-emirats-arabes-unis-touristique"]]},
-
+  groups:[{t:"Documents requis",items:[["Passeport","copie couleur de la page d’identité ; valable au moins 6 mois"],["Photo d’identité","récente, fond blanc"],["Couverture du passeport","copie des deux faces"]]}]},
  ouzbekistan:{name:"Ouzbékistan", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa Ouzbékistan", sub:"Visa électronique, séjour jusqu’à 30 jours",
   intro:["Demande sur le portail officiel e-visa.gov.uz, au moins 3 jours ouvrables avant l’arrivée ; délivrance en 2 jours ouvrables. Frais officiels : 20 USD pour une entrée simple. L’e-Visa est valable 90 jours à compter de sa délivrance."],
-  groups:[{t:"Documents requis",items:[["Passeport","scan de la page d’identité ; valable pendant tout le séjour"],["Photo d’identité numérique","fond blanc, format JPEG"],["Date d’entrée prévue et adresse en Ouzbékistan",""],["Adresse e-mail","pour recevoir l’e-Visa"]]}],
-  src:[["Ministère ouzbek des Affaires étrangères, visas (gov.uz)","https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi"],["Mission de l’Ouzbékistan auprès de l’ONU, e-Visa (un.int)","https://www.un.int/uzbekistan/node/43795"]]},
+  groups:[{t:"Documents requis",items:[["Passeport","scan de la page d’identité ; valable pendant tout le séjour"],["Photo d’identité numérique","fond blanc, format JPEG"],["Date d’entrée prévue et adresse en Ouzbékistan",""],["Adresse e-mail","pour recevoir l’e-Visa"]]}]},
 
  oman:{name:"Oman", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa Oman", sub:"Visa touristique sans parrain, Royal Oman Police",
   intro:["La demande se fait sur le portail officiel de la Royal Oman Police. Pour le tourisme, la catégorie généralement indiquée est le visa touristique sans parrain (Tourist Visit Visa, Unsponsored)."],
   groups:[{t:"Documents requis",items:[["Passeport","valable au moins 6 mois ; scan de la page d’identité"],["Photo d’identité numérique","récente, fond blanc"],["Réservation d’hôtel confirmée",""],["Billet d’avion aller-retour",""],["Assurance santé","couvrant le séjour"],["Justificatif de moyens financiers","relevé bancaire récent"]]}],
-  notes:["Les conditions et le tarif peuvent varier selon le profil du demandeur : contactez-nous avant le dépôt."],
-  src:[["Ministère omanais des Affaires étrangères, visas d’entrée (fm.gov.om)","https://www.fm.gov.om/en/entry-visa/"],["Portail e-Visa de la Royal Oman Police (evisa.rop.gov.om)","https://evisa.rop.gov.om"]]},
+  notes:["Les conditions et le tarif peuvent varier selon le profil du demandeur : contactez-nous avant le dépôt."]},
 
  saoudite:{name:"Arabie saoudite", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa touristique Arabie saoudite", sub:"Visa touristique, accès selon visa ou résidence détenus",
   cond:["La Tunisie ne figure pas sur la liste des pays éligibles à l’e-Visa touristique. Un ressortissant tunisien y a accès s’il détient : un visa touristique ou d’affaires valide des États-Unis, du Royaume-Uni ou de l’espace Schengen, déjà utilisé au moins une fois (tampon d’entrée) ; ou un titre de résident permanent des États-Unis, du Royaume-Uni ou de l’UE ; ou un titre de séjour valide d’un pays du Golfe (CCG)."],
   groups:[{t:"Documents requis",items:[["Passeport","valable au moins 6 mois ; scan de la page d’identité"],["Photo d’identité numérique","récente, fond blanc"],["Copie du visa américain, britannique ou Schengen valide","avec la page du tampon d’entrée prouvant son utilisation"],["Ou copie du titre de résidence","États-Unis, Royaume-Uni, UE ou pays du CCG"]]}],
-  notes:["L’e-Visa touristique permet d’accomplir l’Omra, hors saison du Hajj."],
-  src:[["Ministère saoudien du Tourisme, règlement des visas touristiques (mt.gov.sa)","https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Tourist-Visa-Regulations-En-V012.pdf"],["Ambassade d’Arabie saoudite au Royaume-Uni, visas touristiques (embassies.mofa.gov.sa)","https://embassies.mofa.gov.sa/sites/uk/EN/DiplomaticMissionServices/Consulates/ConsulatesServices/Other%20Visas%20Services%20e/Pages/UK-Travel-Agents-for-Visa-Services14.aspx"],["Visit Saudi, e-Visa (visitsaudi.com)","https://www.visitsaudi.com"]]},
+  notes:["L’e-Visa touristique permet d’accomplir l’Omra, hors saison du Hajj."]},
 
  cuba:{name:"Cuba", cat:"evisa", kind:"E-Visa", isNew:true, title:"E-Visa Cuba", sub:"Visa touristique électronique",
   intro:["Depuis le 1er juillet 2025, la carte de tourisme papier est remplacée par un visa électronique, demandé en ligne sur le portail officiel cubain. Le formulaire D’Viajeros reste obligatoire en plus du visa."],
   groups:[{t:"Documents requis",items:[["Passeport","valable au moins 6 mois après la date d’entrée"],["Billet d’avion aller-retour",""],["Réservation d’hébergement",""],["Assurance voyage médicale","obligatoire, valable à Cuba"]]},
-   {t:"Avant l’arrivée",items:[["Formulaire D’Viajeros","à remplir en ligne dans les jours qui précèdent l’arrivée, avec le numéro de l’e-Visa ; il génère un QR code"]]}],
-  src:[["Portail officiel de l’e-Visa cubain (evisacuba.cu)","https://evisacuba.cu"],["Formulaire D’Viajeros, ministère cubain des Transports (dviajeros.mitrans.gob.cu)","https://dviajeros.mitrans.gob.cu"]]},
+   {t:"Avant l’arrivée",items:[["Formulaire D’Viajeros","à remplir en ligne dans les jours qui précèdent l’arrivée, avec le numéro de l’e-Visa ; il génère un QR code"]]}]},
 
  egypte:{name:"Égypte", cat:"evisa", kind:"Visa touristique", isNew:true, title:"Visa touristique Égypte", sub:"Visa de court séjour",
   groups:[{t:"Documents requis",items:[["Passeport","valable au moins 6 mois ; copie de la page d’identité"],["Photo d’identité","récente, fond blanc"],["Billet d’avion aller-retour",""],["Réservation d’hôtel",""]]}],
-  notes:["À compter du 1er janvier 2027, l’Égypte applique une redevance supplémentaire de 15 USD sur chaque visa d’entrée (décision du Premier ministre n° 2553 de 2026)."],
-  src:[["La Presse de Tunisie, frais de visa pour l’Égypte, 31 août 2026 (lapresse.tn)","https://lapresse.tn/2026/08/31/ce-pays-arabe-va-augmenter-les-frais-de-visa-a-partir-de-janvier-2027-les-tunisiens-aussi-concernes/"]]},
+  notes:["À compter du 1er janvier 2027, l’Égypte applique une redevance supplémentaire de 15 USD sur chaque visa d’entrée (décision du Premier ministre n° 2553 de 2026)."]},
 
  etudes:{name:"France, études", cat:"etudes", kind:"Études", isNew:true, title:"Études en France", sub:"Procédure Campus France Tunisie et visa long séjour pour études",
   intro:["Étape 1, Campus France : le dossier se constitue en ligne sur la plateforme « Études en France », puis se valide après le paiement des frais de dossier.","Étape 2, visa : après l’acceptation, la demande de visa long séjour pour études se fait sur France-Visas, puis au centre de dépôt. La liste exacte des pièces est générée par France-Visas."],
   groups:[
    {t:"Dossier Campus France",items:[["Pièce d’identité","CIN ou passeport"],["Photo d’identité","format passeport"],["CV",""],["Relevés de notes et diplômes","depuis le baccalauréat"],["Attestations de stage ou d’emploi","si disponibles"],["Attestation de niveau de français","TCF pour la DAP ou TCF tout public, TEF, DELF ou DALF ; le TCF est valable 2 ans"],["Traductions","par un traducteur assermenté figurant sur la liste de l’ambassade de France, pour les documents en arabe"]]},
    {t:"Dossier visa long séjour pour études",items:[["Passeport","en cours de validité, avec copie de la page d’identité"],["Formulaire France-Visas","rempli en ligne"],["Attestation d’acceptation de l’établissement",""],["Justificatif de ressources","au moins 891,80 € par mois depuis le 1er décembre 2026 : bourse, prise en charge ou relevés bancaires"],["Justificatif d’hébergement en France",""],["Photos d’identité","récentes, conformes aux normes"]]}],
-  notes:["Le montant minimum des ressources a été relevé deux fois en 2026 : 615 € par mois jusqu’au 31 juillet, 877,50 € à partir du 1er août, puis 891,80 € depuis le 1er décembre. Le confirmer sur France-Visas au moment du dépôt.","Après l’arrivée en France, le visa long séjour valant titre de séjour doit être validé en ligne, avec le paiement d’une taxe."],
-  src:[["Campus France Tunisie, tutoriel candidat (tunisie.campusfrance.org)","https://www.tunisie.campusfrance.org/system/files/medias/documents/2026-01/Tutoriel%20candidat%2020252026.pdf"],["France-Visas, campagne étudiante (france-visas.gouv.fr)","https://france-visas.gouv.fr/fr/"],["La Presse de Tunisie, ressources exigées des étudiants, 8 décembre 2026 (lapresse.tn)","https://www.lapresse.tn/2026/12/08/visa-france-deux-augmentations-en-quatre-mois-pour-les-etudiants-tunisiens/"]]}
+  notes:["Le montant minimum des ressources a été relevé deux fois en 2026 : 615 € par mois jusqu’au 31 juillet, 877,50 € à partir du 1er août, puis 891,80 € depuis le 1er décembre. Le confirmer sur France-Visas au moment du dépôt.","Après l’arrivée en France, le visa long séjour valant titre de séjour doit être validé en ligne, avec le paiement d’une taxe."]}
 };
 
 var GROUPS = [
-  {t:"Visa consulaire", keys:["schengen","espagne","canada","uk","usa","australie","irlande","chine"]},
+  {t:"Visa consulaire", keys:["schengen","espagne","usa","australie","irlande","chine"]},
   {t:"E-Visa et formalités en ligne", keys:["thailande","albanie","angola","armenie","moldavie","japon","qatar","eau","ouzbekistan","oman","saoudite","cuba","egypte"]},
   {t:"Études", keys:["etudes"]}
 ];
@@ -658,7 +596,6 @@ function esc(s){ var d = document.createElement("div"); d.textContent = s; retur
 function wa(text, number){ return "https://wa.me/" + (number || "") + "?text=" + encodeURIComponent(text); }
 function today(){ return new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }
 function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
-function host(u){ try { return new URL(u).hostname.replace(/^www\./, ""); } catch(e) { return u; } }
 function arr(x){ return x ? (Array.isArray(x) ? x : [x]) : []; }
 
 var TOTAL = GROUPS.reduce(function(n, g){ return n + g.keys.length; }, 0);
@@ -701,14 +638,13 @@ function renderSheet(animate){
   var intro = d.intro ? '<div class="sh-intro">' + d.intro.map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>' : "";
   var cond = d.cond ? '<div class="sh-cond"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>Condition d’éligibilité</b>' + arr(d.cond).map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>' : "";
   var notes = d.notes ? '<div class="sh-notes"><b>Bon à savoir</b>' + d.notes.map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>' : "";
-  var src = d.src ? '<div class="sh-src"><b>Sources officielles consultées</b>, vérification du ' + VERIF + '<ul>' + d.src.map(function(s){ return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join("") + '</ul></div>' : "";
   var meta = (p ? '<span><b>Profil :</b> ' + p.t + '</span>' : '') + (state.client ? '<span><b>Client :</b> ' + esc(state.client) + '</span>' : '');
   var s = $("sheet");
   s.innerHTML = '<div class="bar"></div><div class="sh-in">' +
     '<div class="sh-head"><div><div class="sh-agency">' + (state.agency ? esc(state.agency) : 'Liste des documents') + '</div><div class="sh-date">Établie le ' + today() + '</div></div><span class="sh-kind">' + d.kind + '</span></div>' +
     '<h2 class="sh-title">' + d.title + '</h2><div class="sh-sub">' + d.sub + '</div>' +
     (meta ? '<div class="sh-meta">' + meta + '</div>' : '') +
-    '<div class="sh-count">' + n + ' pièces à réunir · liste vérifiée le ' + VERIF + '</div>' + intro + cond + h + notes + src +
+    '<div class="sh-count">' + n + ' pièces à réunir · liste vérifiée le ' + VERIF + '</div>' + intro + cond + h + notes +
     '<p class="sh-foot">Liste indicative et non exhaustive. Des documents complémentaires peuvent être demandés, et la décision appartient exclusivement aux autorités compétentes.</p></div>';
   if (animate) { s.classList.remove("build"); void s.offsetWidth; s.classList.add("build"); }
   updateLinks();
@@ -726,7 +662,7 @@ function plainText(){
   });
   if (d.notes) { out.push(""); d.notes.forEach(function(t){ out.push(t); }); }
   out.push("");
-  if (d.src) out.push("Sources officielles : " + d.src.map(function(s){ return host(s[1]); }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(", ") + ". Liste vérifiée le " + VERIF + ".");
+  out.push("Liste vérifiée le " + VERIF + ".");
   out.push("Liste indicative et non exhaustive. La décision appartient aux autorités compétentes.");
   if (state.agency) out.push(state.agency);
   return out.join("\n");
