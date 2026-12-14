@@ -85,6 +85,10 @@ button,input{font:inherit;color:inherit}
 .dest:hover{border-color:var(--line)}
 .dest[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
 .dest[aria-pressed="true"] span{color:var(--sel-sub)}
+a.dest{display:block;text-decoration:none;color:inherit}
+.dest-od{background:var(--soft-o);border:1.5px dashed var(--orange)}
+.dest-od:hover{border-style:solid;border-color:var(--orange)}
+.tag.od{background:var(--orange-ink);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{background:var(--chip);border:1.5px solid transparent;border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer}
 .chip:hover{border-color:var(--line)}
@@ -435,6 +439,9 @@ var DEST = {
   },
   notes:["Apporter les originaux à l’entretien : c’est l’agent consulaire qui décide des pièces qu’il consulte.","Ne pas acheter de billet non remboursable avant la délivrance du visa.","Une redevance supplémentaire de 250 USD (visa integrity fee) est prévue par une loi américaine de 2025 : vérifier si elle est perçue au moment de la demande."]},
 
+ canada:{name:"Canada", kind:"Visa visiteur", title:"Visa visiteur Canada", onDemand:true},
+ uk:{name:"Royaume-Uni", kind:"Visa visiteur", title:"Visa visiteur Royaume-Uni", onDemand:true},
+
  australie:{name:"Australie", cat:"rdv", kind:"Visa visiteur", isNew:true, title:"Visa visiteur Australie (sous-classe 600)", sub:"Volet tourisme, demande depuis la Tunisie",
   intro:["La demande se dépose en ligne via ImmiAccount. Après le dépôt, le ministère australien peut demander la biométrie dans un centre VFS Global ou un examen médical.","Tous les documents sont transmis en copies numériques."],
   groups:[
@@ -583,7 +590,7 @@ var DEST = {
 };
 
 var GROUPS = [
-  {t:"Visa consulaire", keys:["schengen","espagne","usa","australie","irlande","chine"]},
+  {t:"Visa consulaire", keys:["schengen","espagne","usa","canada","uk","australie","irlande","chine"]},
   {t:"E-Visa et formalités en ligne", keys:["thailande","albanie","angola","armenie","moldavie","japon","qatar","eau","ouzbekistan","oman","saoudite","cuba","egypte"]},
   {t:"Études", keys:["etudes"]}
 ];
@@ -598,7 +605,9 @@ function today(){ return new Date().toLocaleDateString("fr-FR", {day:"numeric", 
 function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 function arr(x){ return x ? (Array.isArray(x) ? x : [x]) : []; }
 
-var TOTAL = GROUPS.reduce(function(n, g){ return n + g.keys.length; }, 0);
+var ALL = GROUPS.reduce(function(a, g){ return a.concat(g.keys); }, []);
+var TOTAL = ALL.filter(function(k){ return !DEST[k].onDemand; }).length;
+var OD = ALL.length - TOTAL;
 
 function renderDests(){
   var q = norm(state.q.trim()), h = "", n = 0;
@@ -608,12 +617,14 @@ function renderDests(){
     n += ks.length;
     h += '<div class="dgroup"><div class="dg-t">' + g.t + '</div><div class="dests-grid">' + ks.map(function(k){
       var d = DEST[k];
+      if (d.onDemand) return '<a class="dest dest-od" data-od="' + k + '" target="_blank" rel="noopener" aria-label="' + d.name + ' : sur demande, nous contacter sur WhatsApp"><b>' + d.name + '</b><span class="meta"><span>' + d.kind + '</span><i class="tag od">Sur demande</i></span></a>';
       var tag = d.isNew ? '<i class="tag new">Nouveau</i>' : (d.upd ? '<i class="tag upd">Mis à jour</i>' : '');
       return '<button type="button" class="dest" data-k="' + k + '" aria-pressed="' + (k === state.dest) + '"><b>' + d.name + '</b><span class="meta"><span>' + d.kind + '</span>' + tag + '</span></button>';
     }).join("") + '</div></div>';
   });
   $("dests").innerHTML = n ? h : '<div class="none">Aucune destination trouvée. Proposez-la-nous pour la prochaine édition.</div>';
-  $("dcount").textContent = q ? n + " sur " + TOTAL : TOTAL + " destinations";
+  $("dcount").textContent = q ? n + " résultat" + (n > 1 ? "s" : "") : TOTAL + " destinations + " + OD + " sur demande";
+  odLinks();
 }
 function renderProfiles(){
   var d = DEST[state.dest], box = $("profiles");
@@ -676,12 +687,20 @@ function updateLinks(){
   $("waTop").href = wa("Bonjour YALLA GO, nous avons une question sur le traitement d’un dossier visa." + who, WA);
   $("waPartner").href = wa("Bonjour YALLA GO, nous avons un nouveau dossier visa à vous transmettre." + who, WA);
   $("waProspect").href = wa("Bonjour YALLA GO, nous avons découvert votre Kit Pro Visa et souhaitons vous confier un premier dossier." + who, WA);
+  odLinks();
   $("waSuggest").href = wa("Bonjour YALLA GO, pour la prochaine édition du Kit Pro Visa, nous aimerions voir la destination suivante : " + who, WA);
+}
+function odLinks(){
+  var who = state.agency ? " Agence : " + state.agency + "." : "";
+  Array.prototype.forEach.call(document.querySelectorAll(".dest-od"), function(a){
+    var d = DEST[a.getAttribute("data-od")];
+    a.href = wa("Bonjour YALLA GO, nous avons un client pour un visa " + d.name + ". Pouvez-vous nous accompagner ?" + who, WA);
+  });
 }
 function toast(t){ var el = $("toast"); el.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(function(){ el.textContent = ""; }, 2600); }
 
 $("dests").addEventListener("click", function(e){
-  var b = e.target.closest(".dest"); if (!b) return;
+  var b = e.target.closest("button.dest"); if (!b) return;
   state.dest = b.getAttribute("data-k"); renderDests(); renderProfiles(); renderSheet(true);
   if (window.matchMedia("(max-width:1020px)").matches) $("profiles").scrollIntoView({behavior:"smooth", block:"center"});
 });
